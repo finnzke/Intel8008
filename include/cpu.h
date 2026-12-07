@@ -2,6 +2,7 @@
 #define CPU_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 #define MEMORY_SIZE 16384
 
@@ -19,6 +20,9 @@ typedef struct {
     // 1-bit flags
     uint8_t CF, PF, ZF, SF;
 
+    // running flag
+    bool running;
+
     // 16KB memory
     uint8_t memory[MEMORY_SIZE];
 } cpu;
@@ -33,5 +37,8 @@ void setPC(cpu *c, uint16_t newVal);
 
 // return next byte from memory
 uint8_t fetchByte(cpu *c);
+
+// decode and execute an instruction from memory
+void decodeExecute(cpu *c);
 
 #endif
