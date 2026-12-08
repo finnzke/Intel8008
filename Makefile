@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Iinclude -Wall -Wextra
 
-intel4004:
+8008:
 	$(CC) $(CFLAGS) src/*.c -o 8008
 
 clean:
