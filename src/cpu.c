@@ -5,6 +5,9 @@
 
 cpu *newCpu() {
     cpu *c = calloc(1, sizeof(cpu));
+
+    if (c == NULL) {return NULL;}
+
     c->running = true;
     return c;
 }
@@ -20,21 +23,38 @@ void setPC(cpu *c, uint16_t newVal) {
 }
 
 uint8_t fetchByte(cpu *c) {
-    uint16_t PC = getPC(c);
-    uint8_t byte = c->memory[PC];
-    setPC(c, (PC + 1) & 0x3FFF);
+    uint16_t pc = getPC(c);
+    uint8_t byte = c->memory[pc];
+    setPC(c, (pc + 1) & 0x3FFF);
 
     return byte;
 }
 
-void decodeExecute(cpu *c) {
+void fetchDecodeExecute(cpu *c) {
     uint8_t opcode = fetchByte(c);
 
     if (((opcode & 0xFE) == 0x00) || (opcode == 0xFF)) {
         HLT(c);
+        return;
     }
     if ((opcode & 0xC7) == 0x00) {
-        reg r = (opcode >> 3) & 0x07; 
-        INr(c, r);
+        reg r = (opcode >> 3) & 0x07;
+        if (r != A && r != M) {
+            INr(c, r);
+        }
+        return;
+    }
+    if ((opcode & 0xC7) == 0x01) {
+        reg r = (opcode >> 3) & 0x07;
+        if (r != A && r != M) {
+            DCr(c, r);
+        }
+        return;
+    }
+}
+
+void run(cpu *c) {
+    while (c->running) {
+        fetchDecodeExecute(c);
     }
 }

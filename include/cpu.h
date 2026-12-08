@@ -39,6 +39,9 @@ void setPC(cpu *c, uint16_t newVal);
 uint8_t fetchByte(cpu *c);
 
 // decode and execute an instruction from memory
-void decodeExecute(cpu *c);
+void fetchDecodeExecute(cpu *c);
+
+// running loop
+void run(cpu *c);
 
 #endif
