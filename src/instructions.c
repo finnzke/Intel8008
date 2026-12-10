@@ -67,3 +67,7 @@ void DCr(cpu *c, reg r) {
     c->SF = (newVal & 0x80) != 0;
     c->PF = getParityEven(newVal);
 }
+void RLC(cpu *c) {
+    c->CF = c->A >> 7;
+    c->A = (c->A << 1) | c->CF;
+}

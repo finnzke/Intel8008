@@ -51,6 +51,10 @@ void fetchDecodeExecute(cpu *c) {
         }
         return;
     }
+    if (opcode == 0x02) {
+        RLC(c);
+        return;
+    }
 }
 
 void run(cpu *c) {

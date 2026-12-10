@@ -25,6 +25,7 @@ uint8_t getParityEven(uint8_t val);
 
 void HLT(cpu *c);
 void INr(cpu *c, reg r);
-void DCr(cpu *c, reg r);    
+void DCr(cpu *c, reg r);
+void RLC(cpu *c);
 
 #endif
