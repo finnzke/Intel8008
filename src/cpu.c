@@ -19,12 +19,14 @@ uint16_t getPC(cpu *c) {
     return c->S[c->SP];
 }
 void setPC(cpu *c, uint16_t newVal) {
+    // mask to 14-bits because 8008 PC is 14-bit
     c->S[c->SP] = newVal & 0x3FFF;
 }
 
 uint8_t fetchByte(cpu *c) {
     uint16_t pc = getPC(c);
     uint8_t byte = c->memory[pc];
+    // make the PC wrap around using 14-bit mask
     setPC(c, (pc + 1) & 0x3FFF);
 
     return byte;
@@ -32,7 +34,7 @@ uint8_t fetchByte(cpu *c) {
 
 void fetchDecodeExecute(cpu *c) {
     uint8_t opcode = fetchByte(c);
-
+    
     if (((opcode & 0xFE) == 0x00) || (opcode == 0xFF)) {
         HLT(c);
         return;
